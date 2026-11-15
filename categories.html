@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Categories
-permalink: categories.html
+permalink: /categories
 show_in_nav: true
 ---
 
@@ -9,7 +9,7 @@ show_in_nav: true
   {% for category in site.categories %}
     {% assign category_name = category[0] | downcase | replace: '-', ' ' %}
     <li>
-      <a class="topics__item" href="{{ site.url }}/category/{{ category[0] }}/" title="{{ category_name }}">
+      <a class="topics__item" href="{{ site.url }}/category/{{ category[0] | downcase | url_encode | replace: '+', '%20' }}/" title="{{ category_name }}">
         <span>{{ category_name }}</span>
         <span class="topics__count">{{ category[1].size }}</span>
       </a>
@@ -17,4 +17,4 @@ show_in_nav: true
   {% endfor %}
 </ul>
 
-<p>See all <a href="/tags.html">tags</a>.</p>
+<p>See all <a href="/tags">tags</a>.</p>

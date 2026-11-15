@@ -23,12 +23,14 @@ recent_posts: false
 
 google_analytic_id:
 disqus_name:
-permalink: /:year/:month/:day/:title:output_ext
+# No ".html" in URLs. The host must serve "foo.html" at "/foo"
+# (Cloudflare Pages, GitHub Pages and Netlify do).
+permalink: /:year/:month/:day/:title
 
 pagination:
   enabled: true
   per_page: 5
-  permalink: '/page/:num.html'
+  permalink: '/page/:num/'
   title: ':title - page :num'
   sort_reverse: true
 
@@ -57,3 +59,4 @@ twitter:
 markdown: kramdown
 sass:
   style: compressed
+  sourcemap: never

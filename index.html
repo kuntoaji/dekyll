@@ -75,14 +75,14 @@ pagination:
           {% assign parts = key | split: "|" %}
           {% assign name = parts[1] %}
           <li>
-            <a class="topics__item" href="{{ site.baseurl }}/category/{{ name | downcase }}/">
+            <a class="topics__item" href="{{ site.baseurl }}/category/{{ name | downcase | url_encode | replace: '+', '%20' }}/">
               <span>{{ name | replace: '-', ' ' }}</span>
               <span class="topics__count">{{ parts[0] | minus: 1000 }}</span>
             </a>
           </li>
         {% endfor %}
         <li>
-          <a class="topics__item topics__item--all" href="{{ site.baseurl }}/categories.html">All topics</a>
+          <a class="topics__item topics__item--all" href="{{ site.baseurl }}/categories">All topics</a>
         </li>
       </ul>
     </section>

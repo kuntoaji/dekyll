@@ -1,7 +1,7 @@
 {% if page.tags.size > 0 %}
 <ul class="tag" aria-label="Tags">
   {% for tag in page.tags %}
-    <li class="tag__item"><a href="{{ site.url }}/tag/{{ tag | downcase }}" title="{{ tag }}">#{{ tag | replace: '-', ' ' }}</a></li>
+    <li class="tag__item"><a href="{{ site.url }}/tag/{{ tag | downcase | url_encode | replace: '+', '%20' }}/" title="{{ tag }}">#{{ tag | replace: '-', ' ' }}</a></li>
   {% endfor %}
 </ul>
 {% endif %}

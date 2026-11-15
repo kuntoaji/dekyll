@@ -26,6 +26,7 @@ See [www.kaklabs.com](https://www.kaklabs.com) for demo.
 * Google Analytic and Disqus
 * Jekyll SEO tag
 * Pagination on Category and Tag pages
+* URLs without the `.html` extension. Your host must serve `foo.html` at `/foo`; Cloudflare Pages, GitHub Pages and Netlify do
 
 ## How to Build
 Google Analytic and Disqus are only rendered in production environment, you must set `JEKYLL_ENV=production` when building Dekyll.
